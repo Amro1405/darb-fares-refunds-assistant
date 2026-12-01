@@ -1,0 +1,16 @@
+route,date,category,announced,wait,expected,actual,passed
+M2,2026-11-01,delay,False,,True,True,True
+M1,2026-11-01,delay,False,,False,False,True
+B10,2026-11-01,delay,False,,False,False,True
+B27,2026-11-02,delay,False,,True,True,True
+B60,2026-11-03,delay,False,,True,True,True
+B12,2026-11-05,delay,False,,True,True,True
+M3,2026-11-04,delay,False,,False,False,True
+M4,2026-11-03,delay,False,,True,True,True
+M4,2026-11-03,delay,True,,False,False,True
+M4,2026-11-03,delay,,,,,True
+M4,2026-11-01,cancellation,,31.0,True,True,True
+M4,2026-11-01,cancellation,,30.0,False,False,True
+M4,2026-11-01,cancellation,,,,,True
+M1,2026-11-01,cancellation,,45.0,False,False,True
+B27,2026-11-03,cancellation,,45.0,True,True,True
