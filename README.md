@@ -59,6 +59,33 @@ flowchart TD
    ([SDAIAAcademy/ae-203](https://github.com/SDAIAAcademy/ae-203)) to get `darb.py` and the Darb data.
 4. Try the assistant with `chat("...")` or the Gradio interface in section 9.
 
+## Repository contents
+
+| File | Description |
+|---|---|
+| `Darb_Fares_Refunds_Capstone.ipynb` | Complete Colab notebook: setup, RAG, structured output, tools, refund rules, agent, evaluation and Gradio interface |
+| `golden_dataset.csv` | 10 golden cases with expected answers, behaviours and required citations |
+| `refund_results.csv` | 15 manually labelled refund decisions and the Python results |
+| `evaluation_k2.csv`, `evaluation_k4.csv` | Full evaluation results for retrieval depth k=2 and k=4 |
+| `evaluation_comparison.csv` | Summary metrics of the two runs |
+| `runs.jsonl` | Run log: time, provider, model and metrics per run |
+
+## Using the assistant
+
+```python
+chat("هل يوجد خصم للطلاب؟")
+# نعم، يوجد خصم للطلاب. الطلاب المسجلون يدفعون 50٪ من الأجرة المفردة باستخدام بطاقة طالب شخصية. [P05.1]
+
+chat("Can I get a refund for a delay on M2 on 2026-11-01? It was not announced in advance.")
+# Delay: 40 minutes; cancelled trips: 0. You are preliminarily eligible for a refund. [P03.1] [P03.2] [P03.3]
+
+chat("Open a complaint ticket for a delay on M2 on 2026-11-01. I request a refund. It was not announced in advance.")
+# ... Would you like to confirm submission of the complaint ticket?
+```
+
+Section 9 of the notebook starts a **Gradio chat interface**. To create a ticket, send the complete request,
+review the answer, then click **Confirm complaint ticket**.
+
 ## Evaluation results
 
 ### Refund rules (Python, no LLM)
